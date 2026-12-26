@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Injet Nobre — Estojos para relógios</title>
+  <meta name="description" content="Injet Nobre: estojos para relógios, para marcas e relojoarias que tratam a apresentação como parte do produto." />
+
+  <!-- Esconde os elementos animados até a abertura começar (se o JS falhar, tudo aparece em 4s) -->
+  <script>
+    document.documentElement.classList.add("js");
+    window.__introFailsafe = setTimeout(function () {
+      document.documentElement.classList.remove("js");
+    }, 4000);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body>
+
+  <!--
+    Créditos das fotografias (Unsplash, Licença Unsplash — uso comercial livre):
+    detalhe-movimento.jpg .. Mario Mesaglio — https://unsplash.com/photos/a-vYdevMehQ
+    editorial-relogio ...... Seljan Salim   — https://unsplash.com/photos/Q6ZRbe0bRos
+    punhos.jpg ............. Alvin Mahmudov — https://unsplash.com/photos/DnJioJ8nhxI
+  -->
+
+  <!-- =====================================================
+       01 — HERO
+       ===================================================== -->
+  <section class="hero" id="inicio" aria-label="Injet Nobre — Valorize cada detalhe">
+
+    <header class="nav">
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#colecoes"><span class="roll" data-text="Coleções">Coleções</span></a>
+        <a href="#sobre"><span class="roll" data-text="Sobre">Sobre</span></a>
+        <a href="#lancamentos"><span class="roll" data-text="Lançamentos">Lançamentos</span></a>
+        <a href="#contato"><span class="roll" data-text="Contato">Contato</span></a>
+      </nav>
+
+      <a class="nav__brand" href="#inicio" aria-label="Injet Nobre, início">Injet Nobre</a>
+
+      <div class="nav__icons">
+        <a href="#conta" aria-label="Minha conta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6" /><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" /></svg>
+        </a>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <a href="#carrinho" aria-label="Carrinho">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l-1 11.5h-11z" /><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" /></svg>
+        </a>
+      </div>
+      <span class="rule rule--h nav__rule" aria-hidden="true"></span>
+    </header>
+
+    <h1 class="hero__title">
+      <span class="hero__line hero__line--1"><span class="w"><span>Valorize</span></span></span>
+      <span class="hero__line hero__line--2"><span class="w"><span>cada</span></span> <span class="w"><span>detalhe.</span></span></span>
+    </h1>
+  </section>
+
+  <!-- =====================================================
+       02 — O TEMPO MERECE RESPEITO
+       ===================================================== -->
+  <section class="ed ed--light respect" aria-labelledby="respect-title">
+    <div class="ed__meta">
+      <span class="ed__num">02</span>
+      <span class="rule rule--h" aria-hidden="true"></span>
+      <span class="ed__tag">Precisão</span>
+    </div>
+
+    <h2 class="respect__title" id="respect-title">
+      <span class="big big--caps respect__w1" data-enter="left">O tempo</span>
+      <span class="big big--italic respect__w2" data-enter="up">merece</span>
+      <span class="big big--caps respect__w3" data-enter="right">respeito.</span>
+    </h2>
+
+    <figure class="photo respect__photo" data-parallax="0.12">
+      <div class="photo__mask"><img src="assets/fotos/detalhe-movimento.jpg" width="1400" height="1050" alt="Detalhe do maquinário de um relógio" loading="lazy" /></div>
+    </figure>
+
+    <figure class="photo respect__photo-sm" data-parallax="-0.2">
+      <div class="photo__mask">
+        <picture>
+          <source srcset="assets/editorial-relogio.webp" type="image/webp" />
+          <img src="assets/editorial-relogio.jpg" width="1100" height="1650" alt="Homem sentado com relógio no pulso" loading="lazy" />
+        </picture>
+      </div>
+    </figure>
+
+    <p class="ed__text respect__text" data-fade>
+      Um relógio reúne horas de trabalho minucioso. Ele merece ser guardado
+      com o mesmo cuidado com que foi feito.
+    </p>
+  </section>
+
+  <!-- =====================================================
+       03 — MAIS QUE UM ESTOJO
+       ===================================================== -->
+  <section class="ed ed--dark more" aria-labelledby="more-title">
+    <div class="ed__meta">
+      <span class="ed__num">03</span>
+      <span class="rule rule--h" aria-hidden="true"></span>
+      <span class="ed__tag">O estojo</span>
+    </div>
+
+    <h2 class="more__title" id="more-title">
+      <span class="big big--caps more__w1" data-enter="left">Mais que</span>
+      <span class="big big--italic more__w2" data-enter="up">um estojo.</span>
+    </h2>
+
+    <div class="more__side" data-fade>
+      <p class="ed__text">
+        É a moldura do relógio: o primeiro objeto que o cliente toca,
+        antes mesmo de ver o que há dentro.
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       04 — A PRIMEIRA IMPRESSÃO IMPORTA
+       ===================================================== -->
+  <section class="ed ed--light first" aria-labelledby="first-title">
+    <div class="ed__meta">
+      <span class="ed__num">04</span>
+      <span class="rule rule--h" aria-hidden="true"></span>
+      <span class="ed__tag">Apresentação</span>
+    </div>
+
+    <figure class="photo first__photo">
+      <div class="photo__mask"><img src="assets/fotos/punhos.jpg" width="1900" height="1069" alt="Mãos ajustando o punho da camisa, com relógio no pulso" loading="lazy" /></div>
+    </figure>
+
+    <h2 class="first__title" id="first-title">
+      <span class="big big--caps first__w1" data-enter="left">A primeira</span>
+      <span class="big big--italic first__w2" data-enter="up">impressão</span>
+      <span class="big big--caps first__w3" data-enter="right">importa.</span>
+    </h2>
+
+    <div class="first__cta" data-fade>
+      <p class="ed__text">Desenvolva com a Injet Nobre o estojo que vai apresentar os relógios da sua marca.</p>
+      <div class="first__actions">
+        <a class="btn btn--dark" href="#personalize">
+          <span class="btn__fill" aria-hidden="true"></span>
+          <span class="btn__label">Monte o seu estojo</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+        </a>
+        <a class="link-line" href="#colecoes">Ver coleções</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       05 — COLEÇÕES (galeria horizontal + monte a sua)
+       ===================================================== -->
+  <section class="collections" id="colecoes" aria-label="Coleções">
+    <div class="collections__pin">
+      <div class="collections__track">
+
+        <article class="panel panel--intro">
+          <div class="ed__meta">
+            <span class="ed__num">05</span>
+            <span class="rule rule--h" aria-hidden="true"></span>
+            <span class="ed__tag">Coleções</span>
+          </div>
+          <h2 class="panel__heading"><span>Cinco cores.</span><em>Uma só promessa.</em></h2>
+          <p class="ed__text">
+            Cada coleção nasceu de um sentimento. Escolha a sua, ou crie um
+            estojo com a cara da sua marca no final.
+          </p>
+          <span class="panel__hint" aria-hidden="true">
+            Role para explorar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+          </span>
+        </article>
+
+        <article class="panel panel--product" style="--sw:#151515">
+          <span class="panel__word" aria-hidden="true">Nobre</span>
+          <figure class="panel__swatch panel__swatch--dark" aria-hidden="true"><span class="panel__swatch-label">Amostra de cor · Preto</span></figure>
+          <div class="panel__info">
+            <span class="panel__num">01 / 05</span>
+            <h3>Preto <em>Nobre</em></h3>
+            <p>O clássico que nunca erra. Textura fosca, cantos firmes e um ar de exclusividade em qualquer vitrine.</p>
+            <ul class="specs"><li>Fosco</li><li>Tampa e fundo</li><li>Hot stamping</li></ul>
+          </div>
+        </article>
+
+        <article class="panel panel--product" style="--sw:#ffc928">
+          <span class="panel__word" aria-hidden="true">Tempo</span>
+          <figure class="panel__swatch" aria-hidden="true"><span class="panel__swatch-label">Amostra de cor · Amarelo</span></figure>
+          <div class="panel__info">
+            <span class="panel__num">02 / 05</span>
+            <h3>Amarelo <em>Tempo</em></h3>
+            <p>Luz de fim de tarde. Para presentes que chegam na hora certa e iluminam quem recebe.</p>
+            <ul class="specs"><li>Vibrante</li><li>Sob medida</li><li>Datas especiais</li></ul>
+          </div>
+        </article>
+
+        <article class="panel panel--product" style="--sw:#c8202a">
+          <span class="panel__word" aria-hidden="true">Paixão</span>
+          <figure class="panel__swatch" aria-hidden="true"><span class="panel__swatch-label">Amostra de cor · Vermelho</span></figure>
+          <div class="panel__info">
+            <span class="panel__num">03 / 05</span>
+            <h3>Vermelho <em>Paixão</em></h3>
+            <p>Intensa, marcante, impossível de ignorar. A cor de quem quer ser lembrado.</p>
+            <ul class="specs"><li>Marcante</li><li>Namorados</li><li>Natal</li></ul>
+          </div>
+        </article>
+
+        <article class="panel panel--product" style="--sw:#f2a6c2">
+          <span class="panel__word" aria-hidden="true">Charme</span>
+          <figure class="panel__swatch" aria-hidden="true"><span class="panel__swatch-label">Amostra de cor · Rosa</span></figure>
+          <div class="panel__info">
+            <span class="panel__num">04 / 05</span>
+            <h3>Rosa <em>Charme</em></h3>
+            <p>Delicada sem ser tímida. Perfeita para beleza, moda e mimos feitos com carinho.</p>
+            <ul class="specs"><li>Delicada</li><li>Beleza</li><li>Mães</li></ul>
+          </div>
+        </article>
+
+        <article class="panel panel--product" style="--sw:#f4f2ee">
+          <span class="panel__word" aria-hidden="true">Leveza</span>
+          <figure class="panel__swatch" aria-hidden="true"><span class="panel__swatch-label">Amostra de cor · Branco</span></figure>
+          <div class="panel__info">
+            <span class="panel__num">05 / 05</span>
+            <h3>Branco <em>Leveza</em></h3>
+            <p>Limpa, elegante e atemporal. A tela em branco para a sua marca brilhar.</p>
+            <ul class="specs"><li>Minimalista</li><li>Casamentos</li><li>Corporativo</li></ul>
+          </div>
+        </article>
+
+        <!-- Monte a sua -->
+        <article class="panel panel--custom" id="personalize">
+          <div class="custom__stage" title="Arraste para girar">
+            <div class="box3d" data-box data-label="Sua Marca" style="--c:#1c1c1c"></div>
+            <span class="custom__drag" aria-hidden="true">Arraste para girar</span>
+          </div>
+
+          <div class="custom__panel">
+            <div class="ed__meta">
+              <span class="ed__num">Sob medida</span>
+              <span class="rule rule--h" aria-hidden="true"></span>
+            </div>
+            <h3 class="panel__heading"><span>Monte</span><em>o seu.</em></h3>
+
+            <fieldset class="custom__group">
+              <legend>Cor do estojo</legend>
+              <div class="swatches" role="radiogroup" aria-label="Cor do estojo">
+                <button type="button" role="radio" aria-checked="true"  aria-label="Preto"    style="--sw:#1c1c1c" data-color="#1c1c1c"></button>
+                <button type="button" role="radio" aria-checked="false" aria-label="Kraft"    style="--sw:#b88a5a" data-color="#b88a5a"></button>
+                <button type="button" role="radio" aria-checked="false" aria-label="Verde"    style="--sw:#2f4a3a" data-color="#2f4a3a"></button>
+                <button type="button" role="radio" aria-checked="false" aria-label="Marinho"  style="--sw:#1f2f55" data-color="#1f2f55"></button>
+                <button type="button" role="radio" aria-checked="false" aria-label="Vinho"    style="--sw:#5a1424" data-color="#5a1424"></button>
+                <button type="button" role="radio" aria-checked="false" aria-label="Amarelo"  style="--sw:#ffc928" data-color="#ffc928"></button>
+                <button type="button" role="radio" aria-checked="false" aria-label="Rosa"     style="--sw:#ff9fc2" data-color="#ff9fc2"></button>
+                <button type="button" role="radio" aria-checked="false" aria-label="Branco"   style="--sw:#fafafa" data-color="#fafafa"></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="custom__group">
+              <legend>Acabamento</legend>
+              <div class="foils" role="radiogroup" aria-label="Acabamento">
+                <button type="button" role="radio" aria-checked="true"  data-foil="ouro">Ouro</button>
+                <button type="button" role="radio" aria-checked="false" data-foil="prata">Prata</button>
+                <button type="button" role="radio" aria-checked="false" data-foil="rose">Rosé</button>
+              </div>
+            </fieldset>
+
+            <label class="custom__group custom__name">
+              <span class="legend">Nome na tampa</span>
+              <input type="text" maxlength="16" value="Sua Marca" autocomplete="off" spellcheck="false" />
+            </label>
+
+            <div class="custom__actions">
+              <button type="button" class="btn btn--outline" data-open-box>
+                <span class="btn__fill" aria-hidden="true"></span>
+                <span class="btn__label">Abrir o estojo</span>
+              </button>
+              <a class="btn btn--light" href="#contato">
+                <span class="btn__fill" aria-hidden="true"></span>
+                <span class="btn__label">Pedir orçamento</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="collections__hud" aria-hidden="true">
+        <span class="collections__count"><b>01</b> / 07</span>
+        <span class="collections__bar"><i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       06 — SOBRE NÓS
+       ===================================================== -->
+  <section class="ed ed--light about" id="sobre" aria-labelledby="about-title">
+    <div class="ed__meta">
+      <span class="ed__num">06</span>
+      <span class="rule rule--h" aria-hidden="true"></span>
+      <span class="ed__tag">Sobre nós</span>
+    </div>
+
+    <div class="about__grid">
+      <h2 class="about__title" id="about-title" data-words>Toda caixa guarda uma <em>promessa.</em> A nossa é chegar a tempo.</h2>
+
+      <div class="about__copy" data-fade>
+        <p class="ed__text">
+          A Injet Nobre existe para quem não pode esperar: marcas, lojas e
+          criadores que precisam de embalagens bonitas, firmes e entregues no
+          dia combinado. Cada detalhe de acabamento é pensado para o momento
+          mais importante: quando alguém abre a caixa.
+        </p>
+        <a class="link-line" href="#colecoes">Ver coleções</a>
+      </div>
+    </div>
+
+    <!-- TROCAR: números ilustrativos -->
+    <ul class="stats">
+      <li><strong data-count="10" data-prefix="+">0</strong><span>anos de estrada</span></li>
+      <li><strong data-count="98" data-suffix="%">0</strong><span>entregas no prazo</span></li>
+      <li><strong data-count="1" data-prefix="+" data-suffix=" mi">0</strong><span>caixas entregues</span></li>
+    </ul>
+  </section>
+
+  <!-- =====================================================
+       RODAPÉ / CONTATO
+       ===================================================== -->
+  <footer class="footer" id="contato">
+    <p class="footer__big"><span>Quem faz</span> <em>a tempo.</em></p>
+    <div class="footer__row">
+      <span class="footer__brand">Injet Nobre</span>
+      <nav class="footer__links" aria-label="Rodapé">
+        <a href="#colecoes">Coleções</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#personalize">Monte o seu</a>
+        <a href="#inicio">Voltar ao topo</a>
+      </nav>
+      <!-- TROCAR: incluir aqui e-mail, WhatsApp e endereço reais -->
+      <span class="footer__note">© Injet Nobre</span>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script src="js/sections.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

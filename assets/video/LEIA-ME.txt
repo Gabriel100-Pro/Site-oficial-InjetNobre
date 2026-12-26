@@ -1,0 +1,10 @@
+Vídeo de fundo da hero (opcional)
+
+Coloque aqui um arquivo chamado  hero-fundo.mp4  e ele aparece automaticamente
+atrás da personagem, sem som, em loop, com tratamento de cor grafite/champagne.
+Sem o arquivo, a hero usa apenas a iluminação animada.
+
+Recomendações: 1920x1080 ou 1280x720, H.264, até ~4 MB, 10 a 20 segundos,
+movimento lento, tons escuros (tecido, superfícies, luz suave).
+O vídeo não é carregado em celulares, com economia de dados ou com
+"reduzir movimento" ativado.
