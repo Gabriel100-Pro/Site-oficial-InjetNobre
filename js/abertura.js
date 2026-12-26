@@ -3,8 +3,8 @@
 // A tampa sobe, sai inteira e se apoia atrás da caixa.
 // =====================================================
 import { THREE, createStage, createCase, LID_CLOSED_Y, PILLOW_TOP } from "./estojo3d.js";
+import { createWatch, WATCH_TOP } from "./relogio3d.js";
 
-const WATCH_URL = new URL("../assets/site/relogio.glb", import.meta.url).href;
 const mix = (a, b, t) => a + (b - a) * t;
 const ramp = (p, a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); };
 
@@ -18,30 +18,8 @@ export function init(section, { still = false } = {}) {
   scene.add(table);
 
   // ---------- relógio ----------
-  const watch = new THREE.Group();
-  watch.visible = false;
+  const watch = createWatch();
   box.group.add(watch);
-  let dial = 0.45;
-  import("three/addons/loaders/GLTFLoader.js")
-    .then(({ GLTFLoader }) => new GLTFLoader().loadAsync(WATCH_URL))
-    .then(({ scene: model }) => {
-      model.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.material.envMapIntensity = 1.4; } });
-      const inner = new THREE.Group();
-      inner.rotation.x = -Math.PI / 2;
-      inner.scale.setScalar(0.62);
-      inner.add(model);
-      const probe = new THREE.Group();
-      probe.add(inner);
-      probe.updateMatrixWorld(true);
-      const b = new THREE.Box3().setFromObject(probe);
-      const c = b.getCenter(new THREE.Vector3());
-      inner.position.set(-c.x, 0, -c.z);
-      dial = b.max.y;
-      watch.add(inner);
-      watch.visible = true;
-      draw(current);
-    })
-    .catch(() => { /* sem o relógio, a abertura continua funcionando */ });
 
   // ---------- quadro da animação (p de 0 a 1) ----------
   const look = new THREE.Vector3();
@@ -56,7 +34,7 @@ export function init(section, { still = false } = {}) {
     box.lid.rotation.x = THREE.MathUtils.degToRad(-78) * back;
 
     // o relógio sai um pouco da almofada e se inclina para a câmera
-    watch.position.set(0, PILLOW_TOP + 0.06 - dial + rise * 0.46, rise * 0.12);
+    watch.position.set(0, PILLOW_TOP + 0.06 - WATCH_TOP + rise * 0.46, rise * 0.12);
     watch.rotation.x = rise * 0.62;
 
     table.rotation.y = mix(-0.72, 0.34, ramp(p, 0, 0.92));
