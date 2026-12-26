@@ -26,23 +26,21 @@ window.INJET = {
   ],
 
   // Vitrine da página inicial, na ordem de exibição.
-  // fundo = cor da seção; claro = true quando o texto precisa ser escuro.
+  // sombra = centro x, centro y e largura, em % da foto; fundo = cor da seção; claro = true quando o texto precisa ser escuro.
   vitrine: [
-    { ref: "IN-E01", fundo: "#b29a70", claro: true, titulo: "Estojo Preto", cor: "#1e1e1e" },
-    { ref: "IN-E03", fundo: "#192c26", titulo: "Estojo Amarelo", cor: "#f5c518" },
-    { ref: "IN-E05", fundo: "#49362c", titulo: "Estojo Rosa", cor: "#e8338a" },
-    { ref: "IN-E06", fundo: "#f3ede3", claro: true, titulo: "Estojo Vermelho", cor: "#d62828" },
-    { ref: "IN-S01", fundo: "#21372f", titulo: "Suporte Transparente", cor: "#dde6ee", acrilico: true },
-    { ref: "IN-S02", fundo: "#c4b08a", claro: true, titulo: "Suporte Preto", cor: "#1e1e1e", acrilico: true },
+    { ref: "IN-E01", sombra: [58, 81, 62], fundo: "#b29a70", claro: true, titulo: "Estojo Preto", cor: "#1e1e1e" },
+    { ref: "IN-E03", sombra: [59, 82, 62], fundo: "#192c26", titulo: "Estojo Amarelo", cor: "#f5c518" },
+    { ref: "IN-E05", sombra: [60, 84, 62], fundo: "#49362c", titulo: "Estojo Rosa", cor: "#e8338a" },
+    { ref: "IN-E06", sombra: [48, 84, 74], fundo: "#f3ede3", claro: true, titulo: "Estojo Vermelho", cor: "#d62828" },
+    { ref: "IN-S01", sombra: [42, 86, 58], fundo: "#21372f", titulo: "Suporte Transparente", cor: "#dde6ee", acrilico: true },
+    { ref: "IN-S02", sombra: [40, 86, 58], fundo: "#c4b08a", claro: true, titulo: "Suporte Preto", cor: "#1e1e1e", acrilico: true },
   ],
   textos: {
     estojo: {
       texto: "Caixa com tampa de encaixe e almofada interna para apresentar e proteger o relógio.",
-      itens: ["Tampa removível", "Almofada interna"],
     },
     suporte: {
       texto: "Expositor em C que mantém o relógio fechado e em pé, com o mostrador virado para o cliente.",
-      itens: ["Acrílico", "Vitrine e balcão"],
     },
   },
 };

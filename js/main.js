@@ -29,7 +29,24 @@
   // ---------- animações ----------
   const showHero = () => { clearTimeout(window.__introFailsafe); root.classList.remove("intro"); };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!window.gsap || !window.ScrollTrigger || still) { showHero(); return; }
+  const canMove = window.gsap && window.ScrollTrigger && !still;
+
+  // ---------- abertura 3D: carrega logo depois da hero ----------
+  const opening = document.querySelector("[data-opening]");
+  let openCase = null;
+  let openAt = 0;
+  if (!canMove) opening.classList.add("is-still");
+  const loadCase = () => import("./abertura.js")
+    .then((m) => { openCase = m.init(opening, { still: !canMove }); openCase.set(canMove ? openAt : 1); })
+    .catch(() => {
+      // sem WebGL ou sem rede: fica a fotografia do estojo aberto
+      opening.classList.add("is-still", "is-flat");
+      if (canMove) window.ScrollTrigger.refresh();
+    });
+  if (document.readyState === "complete") loadCase();
+  else window.addEventListener("load", loadCase, { once: true });
+
+  if (!canMove) { showHero(); return; }
 
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
@@ -48,6 +65,44 @@
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
   });
 
+  gsap.to(".hero__copy", {
+    yPercent: -22, opacity: 0, ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "30% top", end: "85% top", scrub: true },
+  });
+
+  // abertura do estojo: rolagem, texto e cor no mesmo relógio (0 a 1)
+  ScrollTrigger.create({
+    trigger: opening, start: "top top", end: "bottom bottom",
+    onUpdate: (self) => { openAt = Math.min(1, self.progress / 0.94); if (openCase) openCase.set(openAt); },
+  });
+  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: opening, start: "top top", end: "bottom bottom", scrub: 0.5 } })
+    .to(".beat--1", { y: -60, opacity: 0, duration: 0.1 }, 0.13)
+    .fromTo(".beat--2", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.1 }, 0.27)
+    .to(".beat--2", { y: -60, opacity: 0, duration: 0.08 }, 0.5)
+    .fromTo(opening, { "--open-bg": "#0b110f" }, { "--open-bg": "#3a2b21", duration: 0.25 }, 0.3)
+    .to(opening, { "--open-bg": "#dcc7b1", duration: 0.2 }, 0.55)
+    .fromTo(".beat--3", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.1 }, 0.76)
+    .to({}, { duration: 0.14 }, 0.86);
+
+  // apresentação: os dois estojos andam em velocidades diferentes
+  gsap.utils.toArray("[data-depth]").forEach((el) => {
+    const d = Number(el.dataset.depth);
+    gsap.fromTo(el, { yPercent: -d }, { yPercent: d, ease: "none", scrollTrigger: { trigger: ".set", start: "top bottom", end: "bottom top", scrub: true } });
+  });
+
+  // cartões: os produtos sobem para fora da moldura
+  gsap.utils.toArray(".card").forEach((card) => {
+    const st = { trigger: card, start: "top 86%", once: true };
+    gsap.from(card, { clipPath: "inset(100% -20% 0% -20%)", duration: 1.1, ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: st });
+    gsap.from(card.querySelector(".card__fan, .card__cut, .card__photo"), { yPercent: 14, opacity: 0, duration: 1.2, delay: 0.35, ease: "power3.out", clearProps: "all", scrollTrigger: st });
+  });
+
+  // acabamento: a foto abre até ocupar a tela, junto com o texto
+  gsap.timeline({ scrollTrigger: { trigger: "[data-scene]", start: "top 85%", end: "top 10%", scrub: 0.5 }, defaults: { ease: "none" } })
+    .fromTo("[data-scene]", { clipPath: "inset(8% 14% 0% 14%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1 }, 0)
+    .fromTo(".craft__photo img", { scale: 1.25 }, { scale: 1, duration: 1 }, 0)
+    .fromTo(".craft__copy", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0.45);
+
   // fotos: a máscara abre e a imagem anda devagar dentro da moldura
   gsap.utils.toArray(".reveal").forEach((box, i) => {
     const img = box.querySelector("img");
@@ -63,7 +118,7 @@
   });
 
   // títulos e textos
-  gsap.utils.toArray(".h2, .intro-ed__copy > :not(.h2), .craft__head p, .about__copy p, .trade__copy > :not(.h2), .trade tr").forEach((el) => {
+  gsap.utils.toArray(".h2:not(#t-acabamento), .set__copy > *, .about__copy p, .g figcaption, .trade__copy > :not(.h2), .trade tr").forEach((el) => {
     gsap.from(el, {
       y: 28, opacity: 0, duration: 0.9, ease: "power3.out",
       scrollTrigger: { trigger: el, start: "top 90%", once: true },

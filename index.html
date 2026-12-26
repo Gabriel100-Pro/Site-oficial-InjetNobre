@@ -29,7 +29,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/caixa3d.css" />
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
 </head>
 <body>
   <!--
@@ -45,6 +50,7 @@
     <nav class="nav__links" id="menu" aria-label="Principal">
       <a href="#colecoes">Coleções</a>
       <a href="#acabamento">Acabamento</a>
+      <a href="#personalize">Personalize</a>
       <a href="#sobre">Sobre</a>
       <a href="#lojistas">Lojistas</a>
       <a href="#contato">Contato</a>
@@ -67,66 +73,113 @@
       </div>
     </section>
 
-    <!-- ============ APRESENTAÇÃO ============ -->
-    <section class="intro-ed" aria-labelledby="t-tempo">
-      <figure class="intro-ed__photo reveal"><img src="assets/site/estojo-branco-relogio-1080.webp" srcset="assets/site/estojo-branco-relogio-640.webp 640w, assets/site/estojo-branco-relogio-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 56vw" width="1080" height="1039" alt="Estojo branco aberto com um relógio de pulso sobre a almofada, em uma mesa de madeira" loading="lazy" /></figure>
-      <div class="intro-ed__copy">
-        <h2 class="h2" id="t-tempo">O tempo merece <em>respeito</em></h2>
-        <p>Um relógio reúne horas de trabalho minucioso. O estojo é o primeiro objeto que o cliente toca, antes mesmo de ver o que há dentro.</p>
-        <p>Por isso cada estojo tem tampa de encaixe e uma almofada que sustenta o relógio na posição certa.</p>
-        <button type="button" class="link" data-open-catalog aria-haspopup="dialog">Ver o catálogo completo</button>
+    <!-- ============ ABERTURA 3D (js/abertura.js) ============ -->
+    <section class="opening" aria-label="O estojo por dentro" data-opening>
+      <div class="opening__pin">
+        <div class="opening__glow" aria-hidden="true"></div>
+        <div class="opening__stage" data-open-stage role="img" aria-label="Estojo preto: a tampa sai inteira e mostra o relógio sobre a almofada">
+          <img class="opening__flat" src="assets/site/estojo-aberto-896.webp" width="896" height="690" alt="" loading="lazy" />
+        </div>
+        <p class="beat beat--1">Primeiro, <em>o estojo</em></p>
+        <p class="beat beat--2">A tampa sai <em>inteira</em></p>
+        <p class="beat beat--3">E o relógio <em>aparece</em><small>Apoiado na almofada, com o mostrador virado para o cliente.</small></p>
       </div>
-      <figure class="intro-ed__small reveal"><img src="assets/site/suporte-preto-relogio-1080.webp" srcset="assets/site/suporte-preto-relogio-640.webp 640w, assets/site/suporte-preto-relogio-1080.webp 1080w" sizes="(max-width: 900px) 60vw, 22vw" width="1080" height="1009" alt="Suporte preto de acrílico segurando um relógio de pulso prateado" loading="lazy" /></figure>
+    </section>
+
+    <!-- ============ APRESENTAÇÃO ============ -->
+    <section class="set" aria-labelledby="t-tempo">
+      <h2 class="h2 set__title" id="t-tempo">O tempo merece <em>respeito</em></h2>
+      <figure class="set__closed" data-depth="-9"><img src="assets/site/estojo-fechado-1600.webp" srcset="assets/site/estojo-fechado-800.webp 800w, assets/site/estojo-fechado-1600.webp 1600w" sizes="(max-width: 900px) 120vw, 66vw" width="1600" height="1600" alt="Estojo preto fechado sobre fundo bege" loading="lazy" /></figure>
+      <figure class="set__open" data-depth="9"><img src="assets/site/estojo-aberto-896.webp" width="896" height="690" alt="Estojo preto aberto com relógio de aço de mostrador preto" loading="lazy" /></figure>
+      <div class="set__copy">
+        <p>Um relógio reúne horas de trabalho minucioso. O estojo é o primeiro objeto que o cliente toca, antes mesmo de ver o que há dentro.</p>
+        <button type="button" class="link" data-open-catalog aria-haspopup="dialog">Ver o catálogo completo</button>
+        <p class="set__note">Fotos de ambientação. Os modelos à venda estão no catálogo.</p>
+      </div>
     </section>
 
     <!-- ============ COLEÇÕES (js/vitrine.js) ============ -->
     <section class="show" id="colecoes" aria-labelledby="t-colecoes" aria-roledescription="carrossel" data-show>
       <h2 class="show__heading" id="t-colecoes">Nossas coleções</h2>
-      <div class="show__stage" data-stage>
+      <div class="show__stage" data-stage role="img" aria-label="Estojo Preto">
         <div class="show__light" aria-hidden="true"></div>
-        <div class="show__shadow" data-shadow aria-hidden="true"></div>
-        <img class="show__img" data-img src="assets/site/produtos/estojo-relogio-preto-1000.webp" width="1000" height="1000" alt="Estojo Preto" />
+        <div class="item"><img src="assets/site/produtos/estojo-relogio-preto-1000.webp" width="1000" height="1000" alt="" /></div>
       </div>
       <div class="show__info" data-info aria-live="polite">
         <h3 class="show__name" data-name>Estojo Preto</h3>
         <p data-text>Caixa com tampa de encaixe e almofada interna para apresentar e proteger o relógio.</p>
-      </div>
-      <div class="show__buy" data-buy>
-        <p class="show__price"><span data-price>R$ 2,50</span> <small>por unidade</small></p>
-        <ul data-items><li>Tampa removível</li><li>Almofada interna</li></ul>
-        <button type="button" class="btn btn--current" data-add="IN-E01" data-show-add>Adicionar ao orçamento</button>
       </div>
       <div class="show__nav">
         <button type="button" class="show__arrow" data-go="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
         <div class="show__dots" data-dots role="group" aria-label="Escolher produto"></div>
         <button type="button" class="show__arrow" data-go="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
       </div>
+      <div class="show__buy" data-buy>
+        <p class="show__price"><span data-price>R$ 2,50</span> <small>por unidade</small></p>
+        <button type="button" class="btn btn--current" data-add="IN-E01" data-show-add>Adicionar ao orçamento</button>
+      </div>
+    </section>
+
+    <!-- ============ LINHAS DO CATÁLOGO ============ -->
+    <section class="lines-sec" id="catalogo-linhas" aria-labelledby="t-linhas">
+      <div class="lines-sec__head">
+        <h2 class="h2" id="t-linhas">Do estojo <em>ao balcão</em></h2>
+        <button type="button" class="link" data-open-catalog aria-haspopup="dialog">Ver os 13 produtos</button>
+      </div>
+      <div class="cards">
+        <article class="card card--a">
+          <div class="card__fan" aria-hidden="true">
+            <img src="assets/site/produtos/estojo-relogio-rosa-1000.webp" width="1000" height="1000" alt="" loading="lazy" />
+            <img src="assets/site/produtos/estojo-relogio-amarelo-1000.webp" width="1000" height="1000" alt="" loading="lazy" />
+            <img src="assets/site/produtos/estojo-relogio-azul-1000.webp" width="1000" height="1000" alt="" loading="lazy" />
+          </div>
+          <div class="card__text"><h3>Estojos para relógio</h3><p>Seis cores, com almofada. R$&nbsp;2,50</p>
+          <button type="button" data-open-catalog="Estojos" aria-haspopup="dialog" aria-label="Ver estojos para relógio no catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button></div>
+        </article>
+        <article class="card card--b">
+          <img class="card__cut" src="assets/site/produtos/caixa-redonda-acrilico-almofada-1000.webp" width="1000" height="1000" alt="" loading="lazy" />
+          <div class="card__text"><h3>Caixas de acrílico</h3><p>Redondas ou quadrangulares. A partir de R$&nbsp;1,90</p>
+          <button type="button" data-open-catalog="Caixas de acrílico" aria-haspopup="dialog" aria-label="Ver caixas de acrílico no catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button></div>
+        </article>
+        <article class="card card--c">
+          <img class="card__cut" src="assets/site/produtos/suporte-relogio-acrilico-transparente-1000.webp" width="1000" height="1000" alt="" loading="lazy" />
+          <div class="card__text"><h3>Suportes para relógio</h3><p>Transparente ou preto. R$&nbsp;1,00</p>
+          <button type="button" data-open-catalog="Suportes de acrílico" aria-haspopup="dialog" aria-label="Ver suportes para relógio no catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button></div>
+        </article>
+        <article class="card card--d">
+          <img class="card__photo" src="assets/site/suporte-brinco-uso-640.webp" srcset="assets/site/suporte-brinco-uso-640.webp 640w, assets/site/suporte-brinco-uso-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 26vw" width="1400" height="998" alt="" loading="lazy" />
+          <div class="card__text"><h3>Suporte para brinco</h3><p>Para um par. R$&nbsp;2,00</p>
+          <button type="button" data-open-catalog="Suportes de acrílico" aria-haspopup="dialog" aria-label="Ver suporte para brinco no catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button></div>
+        </article>
+      </div>
     </section>
 
     <!-- ============ ACABAMENTO ============ -->
     <section class="craft" id="acabamento" aria-labelledby="t-acabamento">
-      <div class="craft__head">
-        <h2 class="h2" id="t-acabamento">Feito para ser visto <em>de perto</em></h2>
-        <p>Almofada macia, tampa que encaixa e acrílico que deixa o relógio aparecer.</p>
+      <div class="craft__scene" data-scene>
+        <div class="craft__photo"><img src="assets/site/estojo-luz-2048.webp" srcset="assets/site/estojo-luz-900.webp 900w, assets/site/estojo-luz-2048.webp 2048w" sizes="100vw" width="2048" height="2048" alt="Estojo preto aberto com relógio, sobre mármore preto, sob um feixe de luz" loading="lazy" /></div>
+        <div class="craft__copy">
+          <h2 class="h2" id="t-acabamento">Feito para ser visto <em>de perto</em></h2>
+          <p>Almofada macia, tampa que encaixa e acrílico que deixa o relógio aparecer.</p>
+        </div>
       </div>
       <div class="craft__grid">
-        <figure class="g g--a"><div class="reveal"><img src="assets/site/estojo-preto-relogio-1080.webp" srcset="assets/site/estojo-preto-relogio-640.webp 640w, assets/site/estojo-preto-relogio-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 58vw" width="1080" height="978" alt="Relógio prateado apoiado na almofada de um estojo preto" loading="lazy" /></div><figcaption>Estojo preto, com o relógio apoiado na almofada</figcaption></figure>
-        <figure class="g g--b"><div class="reveal"><img src="assets/site/suportes-acrilico-1049.webp" srcset="assets/site/suportes-acrilico-640.webp 640w, assets/site/suportes-acrilico-1049.webp 1049w" sizes="(max-width: 900px) 50vw, 34vw" width="1049" height="952" alt="Suportes de acrílico preto e transparente lado a lado" loading="lazy" /></div><figcaption>Suportes em acrílico preto e transparente</figcaption></figure>
-        <figure class="g g--c"><div class="reveal"><img src="assets/site/close-vermelho.webp" width="685" height="485" alt="Close da almofada e da tampa do estojo vermelho" loading="lazy" /></div><figcaption>Tampa de encaixe, removível</figcaption></figure>
-        <figure class="g g--d"><div class="reveal"><img src="assets/site/estojo-rosa-relogio-1080.webp" srcset="assets/site/estojo-rosa-relogio-640.webp 640w, assets/site/estojo-rosa-relogio-1080.webp 1080w" sizes="(max-width: 900px) 50vw, 25vw" width="1080" height="988" alt="Estojo rosa aberto com relógio dourado sobre a almofada" loading="lazy" /></div><figcaption>Almofada na cor do estojo</figcaption></figure>
-        <figure class="g g--e"><div class="reveal"><img src="assets/site/suporte-brinco-uso-1400.webp" srcset="assets/site/suporte-brinco-uso-640.webp 640w, assets/site/suporte-brinco-uso-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 40vw" width="1400" height="998" alt="Par de brincos exposto em uma placa de acrílico transparente" loading="lazy" /></div><figcaption>Suporte de acrílico para um par de brincos</figcaption></figure>
+        <figure class="g g--a"><div class="reveal"><img src="assets/site/estojo-branco-relogio-1080.webp" srcset="assets/site/estojo-branco-relogio-640.webp 640w, assets/site/estojo-branco-relogio-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 50vw" width="1080" height="1039" alt="Estojo branco aberto com um relógio sobre a almofada, em mesa de madeira" loading="lazy" /></div><figcaption>Almofada interna, que segura o relógio no lugar</figcaption></figure>
+        <figure class="g g--b"><div class="reveal"><img src="assets/site/close-vermelho.webp" width="685" height="485" alt="Close da almofada e da tampa do estojo vermelho" loading="lazy" /></div><figcaption>Tampa de encaixe, removível</figcaption></figure>
+        <figure class="g g--c"><div class="reveal"><img src="assets/site/suporte-preto-relogio-1080.webp" srcset="assets/site/suporte-preto-relogio-640.webp 640w, assets/site/suporte-preto-relogio-1080.webp 1080w" sizes="(max-width: 900px) 60vw, 30vw" width="1080" height="1009" alt="Suporte preto de acrílico com um relógio de pulso prateado" loading="lazy" /></div><figcaption>Suporte de acrílico, com o relógio fechado e em pé</figcaption></figure>
+        <figure class="g g--d"><div class="reveal"><img src="assets/site/estojo-rosa-relogio-1080.webp" srcset="assets/site/estojo-rosa-relogio-640.webp 640w, assets/site/estojo-rosa-relogio-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 42vw" width="1080" height="988" alt="Estojo rosa aberto com relógio dourado sobre a almofada" loading="lazy" /></div><figcaption>Almofada na cor do estojo</figcaption></figure>
       </div>
     </section>
 
     <!-- ============ SOBRE ============ -->
     <section class="about" id="sobre" aria-labelledby="t-sobre">
+      <h2 class="h2 about__title" id="t-sobre">Uma empresa de família, <em>em São Paulo</em></h2>
+      <figure class="about__family reveal"><img src="assets/site/familia-1400.webp" srcset="assets/site/familia-640.webp 640w, assets/site/familia-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 56vw" width="1400" height="933" alt="José Carlos de Almeida, fundador da Injet Nobre, com os filhos" loading="lazy" /></figure>
       <div class="about__copy">
-        <h2 class="h2" id="t-sobre">Uma empresa de família, <em>em São Paulo</em></h2>
         <p>A Injet Nobre foi fundada por José Carlos de Almeida. Ao longo dos anos, os filhos passaram a trabalhar ao lado dele, e juntos mantêm o padrão que sempre guiou a empresa.</p>
         <p>Hoje a linha reúne estojos para relógio, caixas e suportes de acrílico para relojoarias, joalherias e lojistas.</p>
       </div>
-      <figure class="about__family reveal"><img src="assets/site/familia-1400.webp" srcset="assets/site/familia-640.webp 640w, assets/site/familia-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 46vw" width="1400" height="933" alt="José Carlos de Almeida, fundador da Injet Nobre, com os filhos" loading="lazy" /></figure>
-      <figure class="about__line reveal"><img src="assets/site/linha-completa-1080.webp" srcset="assets/site/linha-completa-640.webp 640w, assets/site/linha-completa-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 40vw" width="1080" height="716" alt="Estojos de várias cores e suportes de acrílico reunidos sobre uma mesa de madeira" loading="lazy" /></figure>
+      <figure class="about__line reveal"><img src="assets/site/linha-completa-1080.webp" srcset="assets/site/linha-completa-640.webp 640w, assets/site/linha-completa-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 36vw" width="1080" height="716" alt="Estojos de várias cores e suportes de acrílico reunidos sobre uma mesa de madeira" loading="lazy" /></figure>
       <!-- Números: js do contador lê data-count. Fonte: projeto Catálogo. -->
       <dl class="about__stats">
         <div><dt>anos de mercado</dt><dd data-count="40">40</dd></div>
@@ -136,15 +189,37 @@
       </dl>
     </section>
 
-    <!-- ============ PERSONALIZE (js/configurador.js) ============ -->
+    <!-- ============ PERSONALIZE (js/personalizar.js) ============ -->
     <section class="custom" id="personalize" aria-labelledby="t-custom">
-      <div class="custom__stage">
-        <div class="box3d" data-box data-label="Sua Marca" style="--c:#1e1e1e" aria-hidden="true"></div>
-        <span class="custom__drag" aria-hidden="true">Arraste para girar</span>
+      <div class="custom__view">
+        <div class="custom__stage" data-custom-stage role="img" aria-label="Prévia em 3D do estojo com a sua marca na tampa"></div>
+        <p class="custom__drag" data-drag-hint aria-hidden="true">Arraste para girar</p>
       </div>
       <div class="custom__panel">
-        <h2 class="h2" id="t-custom">Com o nome <em>da sua marca</em></h2>
-        <p>Monte uma prévia e envie para a equipe. A gravação e o valor são confirmados no orçamento.</p>
+        <h2 class="h2" id="t-custom">Com a cara <em>da sua marca</em></h2>
+        <div class="field">
+          <span class="field__label" id="l-logo">Sua logomarca</span>
+          <label class="upload" data-drop>
+            <input type="file" class="sr" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-logo aria-describedby="h-logo" />
+            <strong>Escolher arquivo</strong><span id="h-logo">ou arraste até aqui. PNG, JPG, WebP ou SVG, até 8 MB.</span>
+          </label>
+          <p class="upload__msg" data-logo-msg role="alert"></p>
+          <div class="upload__info" data-logo-info hidden>
+            <p><span></span> <button type="button" class="link" data-logo-remove>Remover</button></p>
+            <label>Tamanho na tampa <input type="range" min="25" max="85" value="58" data-logo-size /></label>
+          </div>
+        </div>
+        <label class="field custom__name"><span class="field__label">Nome na tampa</span>
+          <input type="text" maxlength="16" value="Sua Marca" autocomplete="off" spellcheck="false" data-name-input /></label>
+        <div class="field"><span class="field__label">Gravação</span>
+          <div class="foils" role="radiogroup" aria-label="Gravação">
+            <button type="button" role="radio" aria-checked="true" data-foil="ouro">Ouro</button>
+            <button type="button" role="radio" aria-checked="false" data-foil="prata">Prata</button>
+            <button type="button" role="radio" aria-checked="false" data-foil="rose">Rosé</button>
+            <button type="button" role="radio" aria-checked="false" data-foil="relevo">Relevo sem cor</button>
+            <button type="button" role="radio" aria-checked="false" data-foil="cores">Cores da marca</button>
+          </div>
+        </div>
         <div class="field"><span class="field__label">Cor do estojo</span>
           <div class="swatches" role="radiogroup" aria-label="Cor do estojo">
               <button type="button" role="radio" aria-checked="true" aria-label="Preto" style="--sw:#1e1e1e" data-color="#1e1e1e"></button>
@@ -155,19 +230,13 @@
               <button type="button" role="radio" aria-checked="false" aria-label="Vermelho" style="--sw:#d62828" data-color="#d62828"></button>
           </div>
         </div>
-        <div class="field"><span class="field__label">Gravação</span>
-          <div class="foils" role="radiogroup" aria-label="Gravação">
-            <button type="button" role="radio" aria-checked="true" data-foil="ouro">Ouro</button>
-            <button type="button" role="radio" aria-checked="false" data-foil="prata">Prata</button>
-            <button type="button" role="radio" aria-checked="false" data-foil="rose">Rosé</button>
-          </div>
-        </div>
-        <label class="field custom__name"><span class="field__label">Nome na tampa</span>
-          <input type="text" maxlength="16" value="Sua Marca" autocomplete="off" spellcheck="false" /></label>
         <div class="actions">
           <a class="btn btn--champagne" data-custom-send href="https://wa.me/5511951146301" target="_blank" rel="noopener">Pedir orçamento</a>
-          <button type="button" class="btn btn--line" data-open-box aria-pressed="false"><span class="btn__label">Abrir o estojo</span></button>
+          <button type="button" class="btn btn--line" data-open-box aria-pressed="false"><span>Abrir o estojo</span></button>
+          <button type="button" class="btn btn--line" data-save>Baixar prévia</button>
         </div>
+        <p class="custom__note" data-send-note hidden>O WhatsApp não anexa arquivos sozinho: envie a logomarca e a prévia na conversa.</p>
+        <p class="custom__note"><strong>Esta é uma prévia ilustrativa.</strong> Cores, tamanho, tipo de gravação e valor dependem da confirmação da nossa equipe antes da produção.</p>
       </div>
     </section>
 
@@ -248,7 +317,7 @@
   <script src="js/dados.js"></script>
   <script src="js/orcamento.js"></script>
   <script src="js/vitrine.js"></script>
-  <script src="js/configurador.js"></script>
   <script src="js/main.js"></script>
+  <script type="module" src="js/personalizar.js"></script>
 </body>
 </html>

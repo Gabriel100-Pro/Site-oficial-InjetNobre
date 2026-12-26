@@ -106,7 +106,7 @@
   // ---------- catálogo completo ----------
   const groups = [...new Set(D.produtos.map((p) => p.linha))];
   $("[data-catalog]").innerHTML = groups.map((g) => `
-    <section class="cat"><h3>${g}</h3><ul>${D.produtos.filter((p) => p.linha === g).map((p) => `
+    <section class="cat" data-line-name="${g}"><h3 tabindex="-1">${g}</h3><ul>${D.produtos.filter((p) => p.linha === g).map((p) => `
       <li>
         <img src="assets/site/produtos/${p.foto}-460.webp" width="460" height="460" alt="${p.nome} ${p.variante.toLowerCase()}" loading="lazy" />
         <strong>${p.nome}</strong><span>${p.variante}</span><b>${brl(p.preco)}<small> /un.</small></b>
@@ -156,9 +156,14 @@
       if (catalog.open) catalog.close();
       if (!quote.open) quote.showModal();
     }
-    if (e.target.closest("[data-open-catalog]")) {
+    const openCat = e.target.closest("[data-open-catalog]");
+    if (openCat) {
       if (quote.open) quote.close();
       if (!catalog.open) catalog.showModal();
+      const line = openCat.dataset.openCatalog;
+      const target = line && catalog.querySelector(`[data-line-name="${line}"] h3`);
+      catalog.scrollTop = 0;
+      if (target) { target.scrollIntoView(); target.focus({ preventScroll: true }); }
     }
     if (e.target.closest("[data-close]")) e.target.closest("dialog").close();
     if (e.target.matches("dialog")) e.target.close(); // clique fora
