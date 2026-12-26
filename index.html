@@ -4,354 +4,251 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Injet Nobre — Estojos para relógios</title>
-  <meta name="description" content="Injet Nobre: estojos para relógios, para marcas e relojoarias que tratam a apresentação como parte do produto." />
+  <meta name="description" content="Injet Nobre: especialista em estojos para relógios e suportes de acrílico para relojoarias, lojistas e revendedores. Estojos a R$ 2,50 a unidade." />
+  <meta name="theme-color" content="#192c26" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Injet Nobre — Estojos para relógios" />
+  <meta property="og:description" content="Estojos para relógios e suportes de acrílico para quem vende relógios." />
+  <meta property="og:image" content="assets/site/compartilhar.jpg" />
 
-  <!-- Esconde os elementos animados até a abertura começar (se o JS falhar, tudo aparece em 4s) -->
+  <!-- Esconde só a hero até a abertura começar (se o JS falhar, tudo aparece em 3s) -->
   <script>
-    document.documentElement.classList.add("js");
-    window.__introFailsafe = setTimeout(function () {
-      document.documentElement.classList.remove("js");
-    }, 4000);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro");
+      window.__introFailsafe = setTimeout(function () {
+        document.documentElement.classList.remove("intro");
+      }, 3000);
+    }
   </script>
 
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23192c26'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='16' fill='%23f3ede3'%3EIN%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="assets/site/hero-900.webp 900w, assets/site/hero-1600.webp 1600w, assets/site/hero-2400.webp 2400w" imagesizes="max(100vw, 150svh)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/caixa3d.css" />
 </head>
 <body>
-
   <!--
-    Créditos das fotografias (Unsplash, Licença Unsplash — uso comercial livre):
-    detalhe-movimento.jpg .. Mario Mesaglio — https://unsplash.com/photos/a-vYdevMehQ
-    editorial-relogio ...... Seljan Salim   — https://unsplash.com/photos/Q6ZRbe0bRos
-    punhos.jpg ............. Alvin Mahmudov — https://unsplash.com/photos/DnJioJ8nhxI
+    Fotografias
+    hero ............ Pexels, foto 39043793 (Licença Pexels, uso comercial livre)
+                      https://www.pexels.com/photo/39043793/
+    demais fotos .... produtos e equipe Injet Nobre
   -->
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- =====================================================
-       01 — HERO
-       ===================================================== -->
-  <section class="hero" id="inicio" aria-label="Injet Nobre — Valorize cada detalhe">
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="#inicio" aria-label="Injet Nobre, início">Injet Nobre</a>
+    <nav class="nav__links" id="menu" aria-label="Principal">
+      <a href="#colecoes">Coleções</a>
+      <a href="#acabamento">Acabamento</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#lojistas">Lojistas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button type="button" class="nav__quote" data-open-quote aria-haspopup="dialog">Orçamento <span data-quote-count hidden>0</span></button>
+    <button type="button" class="nav__burger" data-burger aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
+  </header>
 
-    <header class="nav">
-      <nav class="nav__links" aria-label="Principal">
-        <a href="#colecoes"><span class="roll" data-text="Coleções">Coleções</span></a>
-        <a href="#sobre"><span class="roll" data-text="Sobre">Sobre</span></a>
-        <a href="#lancamentos"><span class="roll" data-text="Lançamentos">Lançamentos</span></a>
-        <a href="#contato"><span class="roll" data-text="Contato">Contato</span></a>
-      </nav>
-
-      <a class="nav__brand" href="#inicio" aria-label="Injet Nobre, início">Injet Nobre</a>
-
-      <div class="nav__icons">
-        <a href="#conta" aria-label="Minha conta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6" /><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" /></svg>
-        </a>
-        <span class="nav__sep" aria-hidden="true"></span>
-        <a href="#carrinho" aria-label="Carrinho">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l-1 11.5h-11z" /><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" /></svg>
-        </a>
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__photo" data-hero-photo>
+        <img src="assets/site/hero-1600.webp" srcset="assets/site/hero-900.webp 900w, assets/site/hero-1600.webp 1600w, assets/site/hero-2400.webp 2400w"
+             sizes="max(100vw, 150svh)" width="2400" height="1600" fetchpriority="high" alt="Homem de terno azul-petróleo ajustando o relógio no pulso" />
       </div>
-      <span class="rule rule--h nav__rule" aria-hidden="true"></span>
-    </header>
-
-    <h1 class="hero__title">
-      <span class="hero__line hero__line--1"><span class="w"><span>Valorize</span></span></span>
-      <span class="hero__line hero__line--2"><span class="w"><span>cada</span></span> <span class="w"><span>detalhe.</span></span></span>
-    </h1>
-  </section>
-
-  <!-- =====================================================
-       02 — O TEMPO MERECE RESPEITO
-       ===================================================== -->
-  <section class="ed ed--light respect" aria-labelledby="respect-title">
-    <div class="ed__meta">
-      <span class="ed__num">02</span>
-      <span class="rule rule--h" aria-hidden="true"></span>
-      <span class="ed__tag">Precisão</span>
-    </div>
-
-    <h2 class="respect__title" id="respect-title">
-      <span class="big big--caps respect__w1" data-enter="left">O tempo</span>
-      <span class="big big--italic respect__w2" data-enter="up">merece</span>
-      <span class="big big--caps respect__w3" data-enter="right">respeito.</span>
-    </h2>
-
-    <figure class="photo respect__photo" data-parallax="0.12">
-      <div class="photo__mask"><img src="assets/fotos/detalhe-movimento.jpg" width="1400" height="1050" alt="Detalhe do maquinário de um relógio" loading="lazy" /></div>
-    </figure>
-
-    <figure class="photo respect__photo-sm" data-parallax="-0.2">
-      <div class="photo__mask">
-        <picture>
-          <source srcset="assets/editorial-relogio.webp" type="image/webp" />
-          <img src="assets/editorial-relogio.jpg" width="1100" height="1650" alt="Homem sentado com relógio no pulso" loading="lazy" />
-        </picture>
+      <div class="hero__copy">
+        <h1 class="hero__title"><span class="mask"><span>Valorize</span></span><span class="mask"><em>cada detalhe</em></span></h1>
+        <p class="hero__text">A Injet Nobre é especialista em estojos para relógios. Embalagens e suportes para quem vende relógios e cuida da apresentação.</p>
+        <a class="btn btn--champagne" href="#colecoes">Conheça nossas coleções <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
       </div>
-    </figure>
+    </section>
 
-    <p class="ed__text respect__text" data-fade>
-      Um relógio reúne horas de trabalho minucioso. Ele merece ser guardado
-      com o mesmo cuidado com que foi feito.
-    </p>
-  </section>
-
-  <!-- =====================================================
-       03 — MAIS QUE UM ESTOJO
-       ===================================================== -->
-  <section class="ed ed--dark more" aria-labelledby="more-title">
-    <div class="ed__meta">
-      <span class="ed__num">03</span>
-      <span class="rule rule--h" aria-hidden="true"></span>
-      <span class="ed__tag">O estojo</span>
-    </div>
-
-    <h2 class="more__title" id="more-title">
-      <span class="big big--caps more__w1" data-enter="left">Mais que</span>
-      <span class="big big--italic more__w2" data-enter="up">um estojo.</span>
-    </h2>
-
-    <div class="more__side" data-fade>
-      <p class="ed__text">
-        É a moldura do relógio: o primeiro objeto que o cliente toca,
-        antes mesmo de ver o que há dentro.
-      </p>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       04 — A PRIMEIRA IMPRESSÃO IMPORTA
-       ===================================================== -->
-  <section class="ed ed--light first" aria-labelledby="first-title">
-    <div class="ed__meta">
-      <span class="ed__num">04</span>
-      <span class="rule rule--h" aria-hidden="true"></span>
-      <span class="ed__tag">Apresentação</span>
-    </div>
-
-    <figure class="photo first__photo">
-      <div class="photo__mask"><img src="assets/fotos/punhos.jpg" width="1900" height="1069" alt="Mãos ajustando o punho da camisa, com relógio no pulso" loading="lazy" /></div>
-    </figure>
-
-    <h2 class="first__title" id="first-title">
-      <span class="big big--caps first__w1" data-enter="left">A primeira</span>
-      <span class="big big--italic first__w2" data-enter="up">impressão</span>
-      <span class="big big--caps first__w3" data-enter="right">importa.</span>
-    </h2>
-
-    <div class="first__cta" data-fade>
-      <p class="ed__text">Desenvolva com a Injet Nobre o estojo que vai apresentar os relógios da sua marca.</p>
-      <div class="first__actions">
-        <a class="btn btn--dark" href="#personalize">
-          <span class="btn__fill" aria-hidden="true"></span>
-          <span class="btn__label">Monte o seu estojo</span>
-          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-        </a>
-        <a class="link-line" href="#colecoes">Ver coleções</a>
+    <!-- ============ APRESENTAÇÃO ============ -->
+    <section class="intro-ed" aria-labelledby="t-tempo">
+      <figure class="intro-ed__photo reveal"><img src="assets/site/estojo-branco-relogio-1080.webp" srcset="assets/site/estojo-branco-relogio-640.webp 640w, assets/site/estojo-branco-relogio-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 56vw" width="1080" height="1039" alt="Estojo branco aberto com um relógio de pulso sobre a almofada, em uma mesa de madeira" loading="lazy" /></figure>
+      <div class="intro-ed__copy">
+        <h2 class="h2" id="t-tempo">O tempo merece <em>respeito</em></h2>
+        <p>Um relógio reúne horas de trabalho minucioso. O estojo é o primeiro objeto que o cliente toca, antes mesmo de ver o que há dentro.</p>
+        <p>Por isso cada estojo tem tampa de encaixe e uma almofada que sustenta o relógio na posição certa.</p>
+        <button type="button" class="link" data-open-catalog aria-haspopup="dialog">Ver o catálogo completo</button>
       </div>
-    </div>
-  </section>
+      <figure class="intro-ed__small reveal"><img src="assets/site/suporte-preto-relogio-1080.webp" srcset="assets/site/suporte-preto-relogio-640.webp 640w, assets/site/suporte-preto-relogio-1080.webp 1080w" sizes="(max-width: 900px) 60vw, 22vw" width="1080" height="1009" alt="Suporte preto de acrílico segurando um relógio de pulso prateado" loading="lazy" /></figure>
+    </section>
 
-  <!-- =====================================================
-       05 — COLEÇÕES (galeria horizontal + monte a sua)
-       ===================================================== -->
-  <section class="collections" id="colecoes" aria-label="Coleções">
-    <div class="collections__pin">
-      <div class="collections__track">
-
-        <article class="panel panel--intro">
-          <div class="ed__meta">
-            <span class="ed__num">05</span>
-            <span class="rule rule--h" aria-hidden="true"></span>
-            <span class="ed__tag">Coleções</span>
-          </div>
-          <h2 class="panel__heading"><span>Cinco cores.</span><em>Uma só promessa.</em></h2>
-          <p class="ed__text">
-            Cada coleção nasceu de um sentimento. Escolha a sua, ou crie um
-            estojo com a cara da sua marca no final.
-          </p>
-          <span class="panel__hint" aria-hidden="true">
-            Role para explorar
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-          </span>
-        </article>
-
-        <article class="panel panel--product" style="--sw:#151515">
-          <span class="panel__word" aria-hidden="true">Nobre</span>
-          <figure class="panel__swatch panel__swatch--dark" aria-hidden="true"><span class="panel__swatch-label">Amostra de cor · Preto</span></figure>
-          <div class="panel__info">
-            <span class="panel__num">01 / 05</span>
-            <h3>Preto <em>Nobre</em></h3>
-            <p>O clássico que nunca erra. Textura fosca, cantos firmes e um ar de exclusividade em qualquer vitrine.</p>
-            <ul class="specs"><li>Fosco</li><li>Tampa e fundo</li><li>Hot stamping</li></ul>
-          </div>
-        </article>
-
-        <article class="panel panel--product" style="--sw:#ffc928">
-          <span class="panel__word" aria-hidden="true">Tempo</span>
-          <figure class="panel__swatch" aria-hidden="true"><span class="panel__swatch-label">Amostra de cor · Amarelo</span></figure>
-          <div class="panel__info">
-            <span class="panel__num">02 / 05</span>
-            <h3>Amarelo <em>Tempo</em></h3>
-            <p>Luz de fim de tarde. Para presentes que chegam na hora certa e iluminam quem recebe.</p>
-            <ul class="specs"><li>Vibrante</li><li>Sob medida</li><li>Datas especiais</li></ul>
-          </div>
-        </article>
-
-        <article class="panel panel--product" style="--sw:#c8202a">
-          <span class="panel__word" aria-hidden="true">Paixão</span>
-          <figure class="panel__swatch" aria-hidden="true"><span class="panel__swatch-label">Amostra de cor · Vermelho</span></figure>
-          <div class="panel__info">
-            <span class="panel__num">03 / 05</span>
-            <h3>Vermelho <em>Paixão</em></h3>
-            <p>Intensa, marcante, impossível de ignorar. A cor de quem quer ser lembrado.</p>
-            <ul class="specs"><li>Marcante</li><li>Namorados</li><li>Natal</li></ul>
-          </div>
-        </article>
-
-        <article class="panel panel--product" style="--sw:#f2a6c2">
-          <span class="panel__word" aria-hidden="true">Charme</span>
-          <figure class="panel__swatch" aria-hidden="true"><span class="panel__swatch-label">Amostra de cor · Rosa</span></figure>
-          <div class="panel__info">
-            <span class="panel__num">04 / 05</span>
-            <h3>Rosa <em>Charme</em></h3>
-            <p>Delicada sem ser tímida. Perfeita para beleza, moda e mimos feitos com carinho.</p>
-            <ul class="specs"><li>Delicada</li><li>Beleza</li><li>Mães</li></ul>
-          </div>
-        </article>
-
-        <article class="panel panel--product" style="--sw:#f4f2ee">
-          <span class="panel__word" aria-hidden="true">Leveza</span>
-          <figure class="panel__swatch" aria-hidden="true"><span class="panel__swatch-label">Amostra de cor · Branco</span></figure>
-          <div class="panel__info">
-            <span class="panel__num">05 / 05</span>
-            <h3>Branco <em>Leveza</em></h3>
-            <p>Limpa, elegante e atemporal. A tela em branco para a sua marca brilhar.</p>
-            <ul class="specs"><li>Minimalista</li><li>Casamentos</li><li>Corporativo</li></ul>
-          </div>
-        </article>
-
-        <!-- Monte a sua -->
-        <article class="panel panel--custom" id="personalize">
-          <div class="custom__stage" title="Arraste para girar">
-            <div class="box3d" data-box data-label="Sua Marca" style="--c:#1c1c1c"></div>
-            <span class="custom__drag" aria-hidden="true">Arraste para girar</span>
-          </div>
-
-          <div class="custom__panel">
-            <div class="ed__meta">
-              <span class="ed__num">Sob medida</span>
-              <span class="rule rule--h" aria-hidden="true"></span>
-            </div>
-            <h3 class="panel__heading"><span>Monte</span><em>o seu.</em></h3>
-
-            <fieldset class="custom__group">
-              <legend>Cor do estojo</legend>
-              <div class="swatches" role="radiogroup" aria-label="Cor do estojo">
-                <button type="button" role="radio" aria-checked="true"  aria-label="Preto"    style="--sw:#1c1c1c" data-color="#1c1c1c"></button>
-                <button type="button" role="radio" aria-checked="false" aria-label="Kraft"    style="--sw:#b88a5a" data-color="#b88a5a"></button>
-                <button type="button" role="radio" aria-checked="false" aria-label="Verde"    style="--sw:#2f4a3a" data-color="#2f4a3a"></button>
-                <button type="button" role="radio" aria-checked="false" aria-label="Marinho"  style="--sw:#1f2f55" data-color="#1f2f55"></button>
-                <button type="button" role="radio" aria-checked="false" aria-label="Vinho"    style="--sw:#5a1424" data-color="#5a1424"></button>
-                <button type="button" role="radio" aria-checked="false" aria-label="Amarelo"  style="--sw:#ffc928" data-color="#ffc928"></button>
-                <button type="button" role="radio" aria-checked="false" aria-label="Rosa"     style="--sw:#ff9fc2" data-color="#ff9fc2"></button>
-                <button type="button" role="radio" aria-checked="false" aria-label="Branco"   style="--sw:#fafafa" data-color="#fafafa"></button>
-              </div>
-            </fieldset>
-
-            <fieldset class="custom__group">
-              <legend>Acabamento</legend>
-              <div class="foils" role="radiogroup" aria-label="Acabamento">
-                <button type="button" role="radio" aria-checked="true"  data-foil="ouro">Ouro</button>
-                <button type="button" role="radio" aria-checked="false" data-foil="prata">Prata</button>
-                <button type="button" role="radio" aria-checked="false" data-foil="rose">Rosé</button>
-              </div>
-            </fieldset>
-
-            <label class="custom__group custom__name">
-              <span class="legend">Nome na tampa</span>
-              <input type="text" maxlength="16" value="Sua Marca" autocomplete="off" spellcheck="false" />
-            </label>
-
-            <div class="custom__actions">
-              <button type="button" class="btn btn--outline" data-open-box>
-                <span class="btn__fill" aria-hidden="true"></span>
-                <span class="btn__label">Abrir o estojo</span>
-              </button>
-              <a class="btn btn--light" href="#contato">
-                <span class="btn__fill" aria-hidden="true"></span>
-                <span class="btn__label">Pedir orçamento</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
+    <!-- ============ COLEÇÕES (js/vitrine.js) ============ -->
+    <section class="show" id="colecoes" aria-labelledby="t-colecoes" aria-roledescription="carrossel" data-show>
+      <h2 class="show__heading" id="t-colecoes">Nossas coleções</h2>
+      <div class="show__stage" data-stage>
+        <div class="show__light" aria-hidden="true"></div>
+        <div class="show__shadow" data-shadow aria-hidden="true"></div>
+        <img class="show__img" data-img src="assets/site/produtos/estojo-relogio-preto-1000.webp" width="1000" height="1000" alt="Estojo Preto" />
       </div>
-
-      <div class="collections__hud" aria-hidden="true">
-        <span class="collections__count"><b>01</b> / 07</span>
-        <span class="collections__bar"><i></i></span>
+      <div class="show__info" data-info aria-live="polite">
+        <h3 class="show__name" data-name>Estojo Preto</h3>
+        <p data-text>Caixa com tampa de encaixe e almofada interna para apresentar e proteger o relógio.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       06 — SOBRE NÓS
-       ===================================================== -->
-  <section class="ed ed--light about" id="sobre" aria-labelledby="about-title">
-    <div class="ed__meta">
-      <span class="ed__num">06</span>
-      <span class="rule rule--h" aria-hidden="true"></span>
-      <span class="ed__tag">Sobre nós</span>
-    </div>
-
-    <div class="about__grid">
-      <h2 class="about__title" id="about-title" data-words>Toda caixa guarda uma <em>promessa.</em> A nossa é chegar a tempo.</h2>
-
-      <div class="about__copy" data-fade>
-        <p class="ed__text">
-          A Injet Nobre existe para quem não pode esperar: marcas, lojas e
-          criadores que precisam de embalagens bonitas, firmes e entregues no
-          dia combinado. Cada detalhe de acabamento é pensado para o momento
-          mais importante: quando alguém abre a caixa.
-        </p>
-        <a class="link-line" href="#colecoes">Ver coleções</a>
+      <div class="show__buy" data-buy>
+        <p class="show__price"><span data-price>R$ 2,50</span> <small>por unidade</small></p>
+        <ul data-items><li>Tampa removível</li><li>Almofada interna</li></ul>
+        <button type="button" class="btn btn--current" data-add="IN-E01" data-show-add>Adicionar ao orçamento</button>
       </div>
-    </div>
+      <div class="show__nav">
+        <button type="button" class="show__arrow" data-go="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
+        <div class="show__dots" data-dots role="group" aria-label="Escolher produto"></div>
+        <button type="button" class="show__arrow" data-go="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
+      </div>
+    </section>
 
-    <!-- TROCAR: números ilustrativos -->
-    <ul class="stats">
-      <li><strong data-count="10" data-prefix="+">0</strong><span>anos de estrada</span></li>
-      <li><strong data-count="98" data-suffix="%">0</strong><span>entregas no prazo</span></li>
-      <li><strong data-count="1" data-prefix="+" data-suffix=" mi">0</strong><span>caixas entregues</span></li>
-    </ul>
-  </section>
+    <!-- ============ ACABAMENTO ============ -->
+    <section class="craft" id="acabamento" aria-labelledby="t-acabamento">
+      <div class="craft__head">
+        <h2 class="h2" id="t-acabamento">Feito para ser visto <em>de perto</em></h2>
+        <p>Almofada macia, tampa que encaixa e acrílico que deixa o relógio aparecer.</p>
+      </div>
+      <div class="craft__grid">
+        <figure class="g g--a"><div class="reveal"><img src="assets/site/estojo-preto-relogio-1080.webp" srcset="assets/site/estojo-preto-relogio-640.webp 640w, assets/site/estojo-preto-relogio-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 58vw" width="1080" height="978" alt="Relógio prateado apoiado na almofada de um estojo preto" loading="lazy" /></div><figcaption>Estojo preto, com o relógio apoiado na almofada</figcaption></figure>
+        <figure class="g g--b"><div class="reveal"><img src="assets/site/suportes-acrilico-1049.webp" srcset="assets/site/suportes-acrilico-640.webp 640w, assets/site/suportes-acrilico-1049.webp 1049w" sizes="(max-width: 900px) 50vw, 34vw" width="1049" height="952" alt="Suportes de acrílico preto e transparente lado a lado" loading="lazy" /></div><figcaption>Suportes em acrílico preto e transparente</figcaption></figure>
+        <figure class="g g--c"><div class="reveal"><img src="assets/site/close-vermelho.webp" width="685" height="485" alt="Close da almofada e da tampa do estojo vermelho" loading="lazy" /></div><figcaption>Tampa de encaixe, removível</figcaption></figure>
+        <figure class="g g--d"><div class="reveal"><img src="assets/site/estojo-rosa-relogio-1080.webp" srcset="assets/site/estojo-rosa-relogio-640.webp 640w, assets/site/estojo-rosa-relogio-1080.webp 1080w" sizes="(max-width: 900px) 50vw, 25vw" width="1080" height="988" alt="Estojo rosa aberto com relógio dourado sobre a almofada" loading="lazy" /></div><figcaption>Almofada na cor do estojo</figcaption></figure>
+        <figure class="g g--e"><div class="reveal"><img src="assets/site/suporte-brinco-uso-1400.webp" srcset="assets/site/suporte-brinco-uso-640.webp 640w, assets/site/suporte-brinco-uso-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 40vw" width="1400" height="998" alt="Par de brincos exposto em uma placa de acrílico transparente" loading="lazy" /></div><figcaption>Suporte de acrílico para um par de brincos</figcaption></figure>
+      </div>
+    </section>
 
-  <!-- =====================================================
-       RODAPÉ / CONTATO
-       ===================================================== -->
+    <!-- ============ SOBRE ============ -->
+    <section class="about" id="sobre" aria-labelledby="t-sobre">
+      <div class="about__copy">
+        <h2 class="h2" id="t-sobre">Uma empresa de família, <em>em São Paulo</em></h2>
+        <p>A Injet Nobre foi fundada por José Carlos de Almeida. Ao longo dos anos, os filhos passaram a trabalhar ao lado dele, e juntos mantêm o padrão que sempre guiou a empresa.</p>
+        <p>Hoje a linha reúne estojos para relógio, caixas e suportes de acrílico para relojoarias, joalherias e lojistas.</p>
+      </div>
+      <figure class="about__family reveal"><img src="assets/site/familia-1400.webp" srcset="assets/site/familia-640.webp 640w, assets/site/familia-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 46vw" width="1400" height="933" alt="José Carlos de Almeida, fundador da Injet Nobre, com os filhos" loading="lazy" /></figure>
+      <figure class="about__line reveal"><img src="assets/site/linha-completa-1080.webp" srcset="assets/site/linha-completa-640.webp 640w, assets/site/linha-completa-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 40vw" width="1080" height="716" alt="Estojos de várias cores e suportes de acrílico reunidos sobre uma mesa de madeira" loading="lazy" /></figure>
+      <!-- Números: js do contador lê data-count. Fonte: projeto Catálogo. -->
+      <dl class="about__stats">
+        <div><dt>anos de mercado</dt><dd data-count="40">40</dd></div>
+        <div><dt>lojistas atendidos</dt><dd data-count="4000" data-suffix="+">4.000+</dd></div>
+        <div><dt>cores de estojo</dt><dd data-count="6">6</dd></div>
+        <div><dt>produtos no catálogo</dt><dd data-count="13">13</dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ PERSONALIZE (js/configurador.js) ============ -->
+    <section class="custom" id="personalize" aria-labelledby="t-custom">
+      <div class="custom__stage">
+        <div class="box3d" data-box data-label="Sua Marca" style="--c:#1e1e1e" aria-hidden="true"></div>
+        <span class="custom__drag" aria-hidden="true">Arraste para girar</span>
+      </div>
+      <div class="custom__panel">
+        <h2 class="h2" id="t-custom">Com o nome <em>da sua marca</em></h2>
+        <p>Monte uma prévia e envie para a equipe. A gravação e o valor são confirmados no orçamento.</p>
+        <div class="field"><span class="field__label">Cor do estojo</span>
+          <div class="swatches" role="radiogroup" aria-label="Cor do estojo">
+              <button type="button" role="radio" aria-checked="true" aria-label="Preto" style="--sw:#1e1e1e" data-color="#1e1e1e"></button>
+              <button type="button" role="radio" aria-checked="false" aria-label="Branco" style="--sw:#f1f1f1" data-color="#f1f1f1"></button>
+              <button type="button" role="radio" aria-checked="false" aria-label="Amarelo" style="--sw:#f5c518" data-color="#f5c518"></button>
+              <button type="button" role="radio" aria-checked="false" aria-label="Azul" style="--sw:#2f8fe0" data-color="#2f8fe0"></button>
+              <button type="button" role="radio" aria-checked="false" aria-label="Rosa" style="--sw:#e8338a" data-color="#e8338a"></button>
+              <button type="button" role="radio" aria-checked="false" aria-label="Vermelho" style="--sw:#d62828" data-color="#d62828"></button>
+          </div>
+        </div>
+        <div class="field"><span class="field__label">Gravação</span>
+          <div class="foils" role="radiogroup" aria-label="Gravação">
+            <button type="button" role="radio" aria-checked="true" data-foil="ouro">Ouro</button>
+            <button type="button" role="radio" aria-checked="false" data-foil="prata">Prata</button>
+            <button type="button" role="radio" aria-checked="false" data-foil="rose">Rosé</button>
+          </div>
+        </div>
+        <label class="field custom__name"><span class="field__label">Nome na tampa</span>
+          <input type="text" maxlength="16" value="Sua Marca" autocomplete="off" spellcheck="false" /></label>
+        <div class="actions">
+          <a class="btn btn--champagne" data-custom-send href="https://wa.me/5511951146301" target="_blank" rel="noopener">Pedir orçamento</a>
+          <button type="button" class="btn btn--line" data-open-box aria-pressed="false"><span class="btn__label">Abrir o estojo</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOJISTAS ============ -->
+    <section class="trade" id="lojistas" aria-labelledby="t-lojistas">
+      <div class="trade__copy">
+        <h2 class="h2" id="t-lojistas">Para quem vende <em>relógios</em></h2>
+        <p>Relojoarias, joalherias, lojistas e revendedores compram direto com a nossa equipe. Enviamos para todo o Brasil.</p>
+        <div class="actions">
+          <button type="button" class="btn btn--dark" data-open-quote aria-haspopup="dialog">Montar orçamento</button>
+          <a class="btn btn--line" href="https://wa.me/5511951146301?text=Ol%C3%A1!%20Sou%20lojista%20e%20quero%20saber%20das%20condi%C3%A7%C3%B5es%20de%20atacado%20da%20Injet%20Nobre." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+        <button type="button" class="link" data-open-catalog aria-haspopup="dialog">Consultar o catálogo</button>
+      </div>
+      <div class="trade__table">
+        <table>
+          <caption>Preço por unidade</caption>
+          <tbody>
+            <tr><th scope="row">Estojo para relógio <small>6 cores, mínimo de 100 unidades</small></th><td>R$ 2,50</td></tr>
+            <tr><th scope="row">Suporte de acrílico para relógio <small>Transparente ou preto</small></th><td>R$ 1,00</td></tr>
+            <tr><th scope="row">Suporte de acrílico para brinco <small>Transparente</small></th><td>R$ 2,00</td></tr>
+            <tr><th scope="row">Caixa de acrílico com espuma <small>Redonda ou quadrangular</small></th><td>R$ 1,90</td></tr>
+            <tr><th scope="row">Caixa de acrílico com almofada <small>Redonda ou quadrangular</small></th><td>R$ 2,30</td></tr>
+          </tbody>
+        </table>
+        <p class="trade__note">Frete e prazo são combinados com a equipe.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
   <footer class="footer" id="contato">
-    <p class="footer__big"><span>Quem faz</span> <em>a tempo.</em></p>
-    <div class="footer__row">
-      <span class="footer__brand">Injet Nobre</span>
-      <nav class="footer__links" aria-label="Rodapé">
-        <a href="#colecoes">Coleções</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#personalize">Monte o seu</a>
-        <a href="#inicio">Voltar ao topo</a>
+    <div class="footer__top">
+      <div class="footer__brand">
+        <p class="footer__logo">Injet Nobre</p>
+        <p>Estojos para relógios e suportes de acrílico para relojoarias, joalherias e vitrines.</p>
+      </div>
+      <nav aria-label="Rodapé"><h2>Navegação</h2>
+        <a href="#colecoes">Coleções</a><a href="#acabamento">Acabamento</a><a href="#sobre">Sobre</a><a href="#personalize">Personalize</a><a href="#lojistas">Lojistas</a>
       </nav>
-      <!-- TROCAR: incluir aqui e-mail, WhatsApp e endereço reais -->
-      <span class="footer__note">© Injet Nobre</span>
+      <address><h2>Contato</h2>
+        <a href="https://wa.me/5511951146301" target="_blank" rel="noopener">WhatsApp (11) 95114-6301</a>
+        <a href="mailto:injetnobre@gmail.com">injetnobre@gmail.com</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Cabaxi+355+S%C3%A3o+Paulo" target="_blank" rel="noopener">Rua Cabaxi, 355<br />São Paulo, SP</a>
+      </address>
+      <div><h2>Redes sociais</h2><a href="https://www.instagram.com/injet_nobre" target="_blank" rel="noopener">Instagram @injet_nobre</a></div>
     </div>
+    <div class="footer__base"><span>© 2026 Injet Nobre</span><a href="#inicio">Voltar ao topo</a></div>
   </footer>
 
-  <!-- GSAP + ScrollTrigger -->
+  <!-- ============ JANELAS (js/orcamento.js) ============ -->
+  <dialog class="drawer" id="orcamento" aria-labelledby="t-orc">
+    <div class="drawer__in">
+      <header><h2 id="t-orc">Seu orçamento</h2><button type="button" class="close" data-close aria-label="Fechar orçamento">×</button></header>
+      <p class="drawer__empty" data-quote-empty>Nenhum produto ainda. Escolha no catálogo para montar a lista.</p>
+      <ul class="lines" data-quote-list></ul>
+      <button type="button" class="link" data-open-catalog>Adicionar do catálogo</button>
+      <div class="drawer__foot" data-quote-foot hidden>
+        <p class="drawer__total"><span>Total estimado</span><strong data-quote-total>R$ 0,00</strong></p>
+        <p class="drawer__note" data-quote-note role="status"></p>
+        <a class="btn btn--dark" data-quote-send target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="catalog" id="catalogo" aria-labelledby="t-cat">
+    <div class="catalog__in">
+      <header><h2 id="t-cat">Catálogo</h2>
+        <button type="button" class="btn btn--dark" data-open-quote>Orçamento <span data-quote-count hidden>0</span></button>
+        <button type="button" class="close" data-close aria-label="Fechar catálogo">×</button></header>
+      <div data-catalog></div>
+    </div>
+  </dialog>
+  <p class="sr" data-status aria-live="polite"></p>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-
-  <script src="js/sections.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/orcamento.js"></script>
+  <script src="js/vitrine.js"></script>
+  <script src="js/configurador.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

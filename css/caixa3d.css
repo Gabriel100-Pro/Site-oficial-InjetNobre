@@ -1,0 +1,224 @@
+/* =====================================================
+   CAIXA 3D do configurador (montada por js/configurador.js)
+   Medidas em "u" para escalar com a tela
+   ===================================================== */
+/* Propriedades registradas: permitem animar cor e abertura da caixa */
+@property --c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1c1c1c;
+}
+
+@property --open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.box3d {
+  --u: var(--box-u, 1px);
+  --w: calc(230 * var(--u));
+  --d: calc(230 * var(--u));
+  --h: calc(190 * var(--u));
+  --lh: calc(56 * var(--u));
+  --gap: calc(3 * var(--u));
+  --rx: -24deg;
+  --ry: 38deg;
+
+  --c-side: color-mix(in srgb, var(--c) 74%, #000);
+  --c-back: color-mix(in srgb, var(--c) 64%, #000);
+  --c-top: color-mix(in srgb, var(--c) 90%, #fff);
+  --c-in: color-mix(in srgb, var(--c) 45%, #000);
+
+  --foil: linear-gradient(115deg, #a8782a 0%, #f6dc8f 28%, #c99a3d 46%, #fff1c2 60%, #b8862f 82%);
+
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+
+.box3d[data-foil="prata"] {
+  --foil: linear-gradient(115deg, #8d9196 0%, #f4f6f8 28%, #a9adb2 46%, #ffffff 60%, #8a8e93 82%);
+}
+
+.box3d[data-foil="rose"] {
+  --foil: linear-gradient(115deg, #a8645a 0%, #f7c7b8 28%, #c98273 46%, #ffe3d9 60%, #a5604f 82%);
+}
+
+.box3d__body,
+.box3d__lid {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.box3d .f {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+/* textura de papel + quina iluminada */
+.box3d .f::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.03) 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+/* ----- corpo ----- */
+.f-front,
+.f-back {
+  width: var(--w);
+  height: var(--h);
+}
+
+.f-left,
+.f-right {
+  width: var(--d);
+  height: var(--h);
+}
+
+.f-bottom,
+.f-floor {
+  width: var(--w);
+  height: var(--d);
+}
+
+.f-front {
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.28), transparent 42%),
+    var(--c);
+  transform: translate(-50%, -50%) translateZ(calc(var(--d) / 2));
+}
+
+.f-back {
+  background: var(--c-back);
+  transform: translate(-50%, -50%) rotateY(180deg) translateZ(calc(var(--d) / 2));
+}
+
+.f-right {
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.25), transparent 42%),
+    var(--c-side);
+  transform: translate(-50%, -50%) rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+
+.f-left {
+  background: var(--c-side);
+  transform: translate(-50%, -50%) rotateY(-90deg) translateZ(calc(var(--w) / 2));
+}
+
+.f-bottom {
+  background: var(--c-in);
+  transform: translate(-50%, -50%) rotateX(-90deg) translateZ(calc(var(--h) / 2));
+}
+
+/* fundo interno, levemente acima da base */
+.f-floor {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 60%, #000), var(--c-in));
+  transform: translate(-50%, -50%) rotateX(90deg) translateZ(calc(var(--h) / -2 + 2px));
+}
+
+.f-shadow {
+  width: calc(var(--w) * 1.9);
+  height: calc(var(--d) * 1.9);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.18) 55%, transparent);
+  transform: translate(-50%, -50%) translateY(calc(var(--h) / 2 + 2px)) rotateX(90deg);
+  opacity: var(--shadow, 1);
+}
+
+.box3d .f-shadow::after {
+  display: none;
+}
+
+/* ----- tampa ----- */
+.box3d__lid {
+  transform-origin: 50% 0 calc(var(--d) / -2);
+  transform:
+    translateY(calc(var(--open) * -30 * var(--u)))
+    translateZ(calc(var(--open) * -50 * var(--u)))
+    rotateX(calc(var(--open) * 82deg));
+}
+
+/* parte de dentro da tampa (esconde o nome espelhado) */
+.l-under {
+  width: calc(var(--w) + 2 * var(--gap));
+  height: calc(var(--d) + 2 * var(--gap));
+  background: var(--c-in);
+  transform: translate(-50%, -50%) translateY(calc(var(--h) / -2 - var(--gap))) rotateX(90deg) translateZ(-1.5px);
+}
+
+.l-top {
+  width: calc(var(--w) + 2 * var(--gap));
+  height: calc(var(--d) + 2 * var(--gap));
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.12), transparent 60%),
+    var(--c-top);
+  transform: translate(-50%, -50%) translateY(calc(var(--h) / -2 - var(--gap))) rotateX(90deg);
+}
+
+.l-front,
+.l-back {
+  width: calc(var(--w) + 2 * var(--gap));
+  height: var(--lh);
+}
+
+.l-left,
+.l-right {
+  width: calc(var(--d) + 2 * var(--gap));
+  height: var(--lh);
+}
+
+.l-front {
+  background: color-mix(in srgb, var(--c) 94%, #fff);
+  box-shadow: 0 calc(6 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%) translateY(calc(var(--h) / -2 - var(--gap) + var(--lh) / 2)) translateZ(calc(var(--d) / 2 + var(--gap)));
+}
+
+.l-back {
+  background: var(--c-back);
+  transform: translate(-50%, -50%) translateY(calc(var(--h) / -2 - var(--gap) + var(--lh) / 2)) rotateY(180deg) translateZ(calc(var(--d) / 2 + var(--gap)));
+}
+
+.l-right {
+  background: color-mix(in srgb, var(--c) 80%, #000);
+  transform: translate(-50%, -50%) translateY(calc(var(--h) / -2 - var(--gap) + var(--lh) / 2)) rotateY(90deg) translateZ(calc(var(--w) / 2 + var(--gap)));
+}
+
+.l-left {
+  background: var(--c-side);
+  transform: translate(-50%, -50%) translateY(calc(var(--h) / -2 - var(--gap) + var(--lh) / 2)) rotateY(-90deg) translateZ(calc(var(--w) / 2 + var(--gap)));
+}
+
+/* nome gravado na tampa (hot stamping) */
+.box3d__label {
+  max-width: 86%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: calc(30 * var(--u));
+  line-height: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: var(--foil);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25));
+  animation: foilShine 5s ease-in-out infinite;
+}
+
+@keyframes foilShine {
+  0%, 100% { background-position: 0% 0; }
+  50%      { background-position: 100% 0; }
+}

@@ -33,7 +33,7 @@
     box.querySelector(".box3d__label").textContent = box.dataset.label || "";
   });
 
-  const custom = document.querySelector(".panel--custom");
+  const custom = document.querySelector(".custom");
   if (!custom) return;
 
   const stage = custom.querySelector(".custom__stage");
@@ -49,8 +49,12 @@
   function radioGroup(selector, onPick) {
     const buttons = [...custom.querySelectorAll(`${selector} button`)];
     buttons.forEach((btn, i) => {
+      btn.tabIndex = btn.getAttribute("aria-checked") === "true" ? 0 : -1;
       btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.setAttribute("aria-checked", String(b === btn)));
+        buttons.forEach((b) => {
+          b.setAttribute("aria-checked", String(b === btn));
+          b.tabIndex = b === btn ? 0 : -1;
+        });
         onPick(btn);
       });
       // setas do teclado, como num grupo de rádio nativo
@@ -65,18 +69,33 @@
     });
   }
 
+  // o pedido leva as escolhas para o WhatsApp
+  const sendBtn = custom.querySelector("[data-custom-send]");
+  const picked = (sel) => custom.querySelector(`${sel} [aria-checked="true"]`);
+  function updateLink() {
+    const color = picked(".swatches").getAttribute("aria-label");
+    const foil = picked(".foils").textContent.trim();
+    const name = nameInput.value.trim();
+    const text = `Olá! Quero um orçamento de estojo personalizado:\n• Cor: ${color}\n• Gravação: ${foil}${name ? `\n• Nome na tampa: ${name}` : ""}`;
+    sendBtn.href = `https://wa.me/${window.INJET.whatsapp}?text=${encodeURIComponent(text)}`;
+  }
+
   radioGroup(".swatches", (btn) => {
     box.style.setProperty("--c", btn.dataset.color);
-    custom.style.setProperty("--pick", btn.dataset.color);
+    updateLink();
   });
 
   radioGroup(".foils", (btn) => {
     box.dataset.foil = btn.dataset.foil;
+    updateLink();
   });
 
   nameInput.addEventListener("input", () => {
     label.textContent = nameInput.value.trim() || " ";
+    updateLink();
   });
+
+  updateLink();
 
   openBtn.addEventListener("click", () => {
     const isOpen = box.classList.toggle("is-open");
